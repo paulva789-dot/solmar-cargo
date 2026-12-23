@@ -1,35 +1,19 @@
 import { FormEvent, useEffect, useState } from "react";
 import { useI18n } from "../i18n";
-
-interface Timeline {
-  /** How many stages are complete (1–4). */
-  stage: number;
-  etaMs: number;
-  percent: number;
-}
+import { PORTS, elapsed } from "../lib/geo";
+import { demoShipment, type DemoShipment } from "../lib/lanes";
+import { ShipmentMap } from "./MapView";
 
 const REF_RE = /^[A-Z0-9-]{6,20}$/;
 const KEY = "sm-recent-refs";
-const STAGES = 4;
 
-/** Demo tracking numbers, one per stage (stage = sum of character codes mod 4, plus 1). */
+/** Demo tracking numbers, one per stage (see demoShipment in lib/lanes). */
 const SAMPLES: { ref: string; note: string }[] = [
   { ref: "SM-480102", note: "1/4" },
   { ref: "SM-480103", note: "2/4" },
   { ref: "SM-480100", note: "3/4" },
   { ref: "SM-480101", note: "4/4" },
 ];
-
-/** Deterministic demo progress derived from the reference number (language-independent). */
-export function buildTimeline(ref: string, now = Date.now()): Timeline {
-  const seed = [...ref].reduce((a, c) => a + c.charCodeAt(0), 0);
-  const stage = (seed % STAGES) + 1;
-  return {
-    stage,
-    etaMs: now + (STAGES + 1 - stage) * 2 * 86400000,
-    percent: Math.round((stage / STAGES) * 100),
-  };
-}
 
 function loadRecent(): string[] {
   try {
@@ -44,7 +28,15 @@ export function Tracker() {
   const { t, lang } = useI18n();
   const [value, setValue] = useState("");
   const [error, setError] = useState(false);
-  const [result, setResult] = useState<Timeline | null>(null);
+  const [result, setResult] = useState<DemoShipment | null>(null);
+  const [now, setNow] = useState(() => Date.now());
+
+  // Keep the live position text current while a shipment is shown.
+  useEffect(() => {
+    if (!result) return;
+    const id = window.setInterval(() => setNow(Date.now()), 15000);
+    return () => window.clearInterval(id);
+  }, [result]);
   const [ref, setRef] = useState("");
   const [recent, setRecent] = useState<string[]>(loadRecent);
   const [copied, setCopied] = useState(false);
@@ -59,7 +51,8 @@ export function Tracker() {
     setError(false);
     setValue(v);
     setRef(v);
-    setResult(buildTimeline(v));
+    setResult(demoShipment(v));
+    setNow(Date.now());
     setCopied(false);
     const next = [v, ...recent.filter((r) => r !== v)].slice(0, 4);
     setRecent(next);
@@ -159,17 +152,49 @@ export function Tracker() {
           >
             <i style={{ width: `${result.percent}%` }} />
           </div>
+          <p className="tracker__lane">
+            <b>{result.origin.city}</b> → <b>{result.destination.city}</b> · {t.tracker.modes[result.mode]}
+          </p>
+          {result.stage === 3 && (
+            <p className="tracker__live">
+              <span className="lm-dot" aria-hidden="true" />{" "}
+              {t.tracker.live(
+                Math.round(elapsed(result.departAt, result.arriveAt, now) * 100),
+                Math.round(result.route.km * (1 - elapsed(result.departAt, result.arriveAt, now))).toLocaleString(t.locale)
+              )}
+            </p>
+          )}
           <ol className="timeline">
-            {t.tracker.stages.map((s, i) => (
-              <li key={s.label} className={i < result.stage ? "is-done" : ""}>
-                <span className="timeline__dot" />
-                <div>
-                  <b>{s.label}</b>
-                  <small>{s.place}</small>
-                </div>
-              </li>
-            ))}
+            {t.tracker.stages.map((label, i) => {
+              const place = [
+                `${result.origin.city}, ${result.origin.country}`,
+                PORTS[result.origin.id].name,
+                t.tracker.leg(result.mode, result.origin.city, result.destination.city),
+                `${result.destination.city}, ${result.destination.country}`,
+              ][i];
+              const done = i < result.stage;
+              return (
+                <li key={label} className={done ? "is-done" : ""}>
+                  <span className="timeline__dot" />
+                  <div>
+                    <b>{label}</b>
+                    <small>
+                      {place}
+                      {done && (
+                        <>
+                          {" · "}
+                          <time dateTime={new Date(result.times[i]).toISOString()}>
+                            {new Date(result.times[i]).toLocaleDateString(t.locale, { month: "short", day: "numeric" })}
+                          </time>
+                        </>
+                      )}
+                    </small>
+                  </div>
+                </li>
+              );
+            })}
           </ol>
+          <ShipmentMap shipment={result} />
           <div className="tracker__foot">
             <button type="button" className="link" onClick={copy}>
               {copied ? t.tracker.copied : t.tracker.share}

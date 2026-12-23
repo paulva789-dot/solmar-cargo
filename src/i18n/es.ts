@@ -52,12 +52,18 @@ export const es: Dict = {
     copyPrompt: "Copie este enlace",
     demo: "Datos de demostración — conecte una API de rastreo para el estado real.",
     stages: [
-      { label: "Carga recibida", place: "Miami, FL" },
-      { label: "Despacho aduanero listo", place: "Puerto de Long Beach, CA" },
-      { label: "En tránsito", place: "Tránsito del Pacífico" },
-      { label: "En reparto", place: "Centro de destino" },
+      "Carga recibida",
+      "Despacho de exportación listo",
+      "En tránsito",
+      "En reparto",
     ],
+    modes: { ocean: "Flete marítimo", air: "Flete aéreo" },
+    leg: (mode, from, to) => `${mode === "ocean" ? "En el mar" : "En vuelo"} · ${from} → ${to}`,
+    live: (p, km) => `${p}% del trayecto · faltan unos ${km} km`,
+    mapAria: (from, to) => `Mapa en vivo de la ruta de ${from} a ${to}`,
   },
+
+  map: { fit: "Ajustar ruta", live: "Posición en vivo" },
 
   statsAria: "Cifras clave",
   statLabels: ["Envíos entregados", "Países atendidos", "Satisfacción de clientes", "Años de experiencia", "Clientes empresariales"],
@@ -166,6 +172,7 @@ export const es: Dict = {
     eyebrow: "Alcance global",
     title: "Más de 85 países. Más de 200 agentes. Un solo contacto.",
     mapAria: "Mapa de nuestras regiones de servicio",
+    note: "Rutas comerciales desde nuestro hub de Miami, con envíos de demostración en movimiento. Resalta una región para ver sus rutas.",
     regions: { na: "EE. UU. y Canadá", latam: "Latinoamérica", eu: "Europa", af: "África", me: "Medio Oriente", apac: "Asia-Pacífico" },
   },
 

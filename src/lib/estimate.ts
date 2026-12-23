@@ -1,9 +1,12 @@
 /**
  * Indicative freight estimator.
  *
- * Rates here are illustrative planning numbers, NOT live carrier prices.
+ * Rates here are illustrative planning numbers, NOT live carrier prices. Distances are real:
+ * the sailing distance between region gateways by sea, the great circle by air.
  * The UI always labels results as estimates and routes users to a real quote.
  */
+
+import { regionKm, type RegionId } from "./lanes";
 
 export type Mode = "air" | "ocean" | "road";
 export type EstimateError = "weight" | "tooHeavy" | "road";
@@ -11,7 +14,7 @@ export type EstimateError = "weight" | "tooHeavy" | "road";
 export interface Region {
   id: string;
   name: string;
-  /** Position on the schematic world map (0–100). Used as a distance proxy. */
+  /** Position on the schematic world map (0–100). */
   x: number;
   y: number;
 }
@@ -37,25 +40,27 @@ const byId = (id: string): Region => {
   return r;
 };
 
-export const distance = (from: string, to: string): number => {
-  const a = byId(from);
-  const b = byId(to);
-  return Math.hypot(a.x - b.x, a.y - b.y);
+/** Kilometres between two regions' gateway ports for a mode (see lib/lanes). */
+export const distance = (from: string, to: string, mode: Mode = "air"): number => {
+  byId(from);
+  byId(to);
+  return regionKm(mode, from as RegionId, to as RegionId);
 };
 
 const RATES: Record<Mode, { base: number; perUnit: number; perDist: number; min: number }> = {
   // USD per chargeable kg
-  air: { base: 2.1, perUnit: 0, perDist: 0.075, min: 180 },
+  air: { base: 2.1, perUnit: 0, perDist: 0.075 / 270, min: 180 },
   // USD per revenue tonne (1 m³ or 1000 kg, whichever is greater)
-  ocean: { base: 38, perUnit: 0, perDist: 2.6, min: 140 },
+  ocean: { base: 38, perUnit: 0, perDist: 2.6 / 270, min: 140 },
   // USD per kg
-  road: { base: 0.22, perUnit: 0, perDist: 0.012, min: 120 },
+  road: { base: 0.22, perUnit: 0, perDist: 0.012 / 270, min: 120 },
 };
 
+/** Days: handling plus km per day (≈13.5 kn ships, ≈650 km/day trucks). */
 const TRANSIT: Record<Mode, { base: number; perDist: number }> = {
-  air: { base: 2, perDist: 0.09 },
-  ocean: { base: 9, perDist: 0.85 },
-  road: { base: 1, perDist: 0.12 },
+  air: { base: 2, perDist: 1 / 8000 },
+  ocean: { base: 6, perDist: 1 / 600 },
+  road: { base: 1, perDist: 1 / 650 },
 };
 
 export interface EstimateInput {
@@ -87,7 +92,7 @@ export function estimate(input: EstimateInput): Estimate | { error: EstimateErro
   if (weightKg > 200000) return { error: "tooHeavy" };
   if (mode === "road" && !canRoad(from, to)) return { error: "road" };
 
-  const d = from === to ? 4 : distance(from, to);
+  const d = distance(from, to, mode);
   const r = RATES[mode];
   const t = TRANSIT[mode];
 

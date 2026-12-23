@@ -52,12 +52,18 @@ export const en: Dict = {
     copyPrompt: "Copy this link",
     demo: "Demo data — connect a tracking API for live status.",
     stages: [
-      { label: "Cargo received", place: "Miami, FL" },
-      { label: "Customs cleared", place: "Port of Long Beach, CA" },
-      { label: "In transit", place: "Pacific Transit" },
-      { label: "Out for delivery", place: "Destination Hub" },
+      "Cargo received",
+      "Export customs cleared",
+      "In transit",
+      "Out for delivery",
     ],
+    modes: { ocean: "Ocean freight", air: "Air freight" },
+    leg: (mode, from, to) => `${mode === "ocean" ? "At sea" : "In the air"} · ${from} → ${to}`,
+    live: (p, km) => `${p}% of the way · about ${km} km to go`,
+    mapAria: (from, to) => `Live map of the route from ${from} to ${to}`,
   },
+
+  map: { fit: "Fit route", live: "Live position" },
 
   statsAria: "Key figures",
   statLabels: ["Shipments delivered", "Countries served", "Client satisfaction", "Years of experience", "Business clients"],
@@ -166,6 +172,7 @@ export const en: Dict = {
     eyebrow: "Global reach",
     title: "85+ countries. 200+ agents. One point of contact.",
     mapAria: "Map of our service regions",
+    note: "Trade lanes from our Miami hub, with demo shipments moving live. Highlight a region to see its routes.",
     regions: { na: "USA & Canada", latam: "Latin America", eu: "Europe", af: "Africa", me: "Middle East", apac: "Asia Pacific" },
   },
 

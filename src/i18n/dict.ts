@@ -54,8 +54,14 @@ export interface Dict {
     copied: string;
     copyPrompt: string;
     demo: string;
-    stages: { label: string; place: string }[];
+    stages: string[];
+    modes: { ocean: string; air: string };
+    leg: (mode: "ocean" | "air", from: string, to: string) => string;
+    live: (percent: number, km: string) => string;
+    mapAria: (from: string, to: string) => string;
   };
+
+  map: { fit: string; live: string };
 
   statsAria: string;
   statLabels: string[];
@@ -116,7 +122,7 @@ export interface Dict {
   process: { eyebrow: string; title: string; steps: Titled[] };
   industries: { eyebrow: string; title: string; items: { name: string; note: string }[] };
 
-  reach: { eyebrow: string; title: string; mapAria: string; regions: Record<string, string> };
+  reach: { eyebrow: string; title: string; mapAria: string; note: string; regions: Record<string, string> };
 
   incoterms: {
     eyebrow: string;
