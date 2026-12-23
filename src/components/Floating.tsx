@@ -4,10 +4,12 @@ import { useI18n } from "../i18n";
 export function Floating() {
   const p = useScrollProgress();
   const { t } = useI18n();
+  // Past the first screen: on phones the WhatsApp button would otherwise cover the hero's Track button.
+  const past = p * (document.documentElement.scrollHeight - window.innerHeight) > window.innerHeight * 0.8;
   return (
     <>
       <div className="progress" style={{ transform: `scaleX(${p})` }} aria-hidden="true" />
-      <div className="fab">
+      <div className={`fab ${past ? "fab--past" : ""}`}>
         <button
           className={`fab__top ${p > 0.12 ? "is-in" : ""}`}
           aria-label={t.floating.top}

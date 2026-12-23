@@ -295,3 +295,31 @@
 [data-theme="dark"] .lm .leaflet-container {
   background: #232227;
 }
+
+/* Hero facts: keep the three figures on one row on phones instead of wrapping one onto its own line. */
+@media (max-width: 560px) {
+  .hero__facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .hero__facts dt {
+    font-size: 1.45rem;
+  }
+  .hero__facts dd {
+    font-size: 0.78rem;
+  }
+}
+
+/* Phones: bring the WhatsApp button in after the first screen so it never covers the hero's Track button. */
+@media (max-width: 860px) {
+  .fab__wa {
+    transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+  }
+  .fab:not(.fab--past) .fab__wa {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+  }
+}
