@@ -99,7 +99,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--gold); outl
 .header { position: sticky; top: 0; z-index: 1100; border-bottom: 3px solid var(--ink); background: var(--page); }
 .header__bar { position: relative; display: grid; grid-template-columns: 1fr minmax(0, 720px) 1fr; align-items: center; width: min(1360px, 100% - 40px); height: 76px; margin-inline: auto; }
 .bigsun { position: absolute; left: 50%; bottom: 0; z-index: 1; display: grid; place-items: end center; width: 148px; height: 70px; margin-left: -74px; padding-bottom: 7px; overflow: hidden; color: var(--on-coral); font: 800 1.65rem/1.2 var(--display); letter-spacing: -.02em; text-decoration: none; }
-.bigsun::before { content: ""; position: absolute; inset: 0; border-radius: 74px 74px 0 0; background: var(--coral); }
+.bigsun::before { content: ""; position: absolute; inset: 0; border-radius: 50% 50% 0 0 / 100% 100% 0 0; background: var(--coral); }
 .bigsun::before, .bigsun span { animation: sunrise .9s var(--rise); }
 .bigsun span { position: relative; }
 @keyframes sunrise { from { transform: translateY(70px); } }
