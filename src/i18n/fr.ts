@@ -10,8 +10,6 @@ export const fr: Dict = {
   language: "Langue",
   themeToDark: "Passer au thème sombre",
   themeToLight: "Passer au thème clair",
-  menuOpen: "Ouvrir le menu",
-  menuClose: "Fermer le menu",
   primaryNav: "Principale",
   brandAria: "Accueil SolMar Cargo",
   nav: { home: "Accueil", services: "Services", tools: "Outils", about: "À propos", contact: "Contact", track: "Suivre un envoi", quote: "Devis" },

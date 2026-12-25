@@ -10,8 +10,6 @@ export const en: Dict = {
   language: "Language",
   themeToDark: "Switch to dark theme",
   themeToLight: "Switch to light theme",
-  menuOpen: "Open menu",
-  menuClose: "Close menu",
   primaryNav: "Primary",
   brandAria: "SolMar Cargo home",
   nav: { home: "Home", services: "Services", tools: "Tools", about: "About Us", contact: "Contact", track: "Track Shipment", quote: "Get a Quote" },

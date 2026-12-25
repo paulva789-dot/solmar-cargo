@@ -100,3 +100,7 @@ Any 6–20 character reference works; the demo derives progress from it. These s
 | `SM-480103` | 2 of 4 — customs cleared |
 | `SM-480166` | 3 of 4 — in transit |
 | `SM-480101` | 4 of 4 — out for delivery |
+
+## The menu
+
+The bottom of the header is the horizon (`src/components/Header.tsx`): the logo is the sun standing on it, the moon in the dark theme, and a small sun rises under the section you are in. On small screens the links are tabs at the bottom.

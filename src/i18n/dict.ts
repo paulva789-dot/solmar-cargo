@@ -22,8 +22,6 @@ export interface Dict {
   language: string;
   themeToDark: string;
   themeToLight: string;
-  menuOpen: string;
-  menuClose: string;
   primaryNav: string;
   brandAria: string;
   nav: { home: string; services: string; tools: string; about: string; contact: string; track: string; quote: string };
