@@ -25,7 +25,7 @@ describe("demo shipments", () => {
   it("keep the documented stage for each demo number", () => {
     expect(demoShipment("SM-480102").stage).toBe(1);
     expect(demoShipment("SM-480103").stage).toBe(2);
-    expect(demoShipment("SM-480100").stage).toBe(3);
+    expect(demoShipment("SM-480166").stage).toBe(3);
     expect(demoShipment("SM-480101").stage).toBe(4);
   });
 

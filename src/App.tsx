@@ -1,10 +1,10 @@
 import { useCallback, useState } from "react";
-import { Floating } from "./components/Floating";
 import { Header } from "./components/Header";
 import { QuoteModal } from "./components/QuoteModal";
 import { Faq, Incoterms, Industries } from "./components/Resources";
-import { About, Contact, Footer, Hero, Process, Reach, Services, Stats, Testimonials } from "./components/Sections";
+import { About, Contact, Footer, Process, Services, Testimonials } from "./components/Sections";
 import { Tools } from "./components/Tools";
+import { Voyage } from "./components/Voyage";
 import { useTheme } from "./hooks";
 import { useI18n } from "./i18n";
 import type { OpenQuote, QuoteSeed } from "./types";
@@ -23,21 +23,18 @@ export default function App() {
       </a>
       <Header onQuote={openQuote} theme={theme} onTheme={toggleTheme} />
       <main id="main">
-        <Hero onQuote={openQuote} />
-        <Stats />
+        <Voyage onQuote={openQuote} />
         <Services onQuote={openQuote} />
         <Tools onQuote={openQuote} />
         <About />
         <Process />
         <Industries />
-        <Reach />
         <Incoterms />
         <Testimonials />
         <Faq />
         <Contact onQuote={openQuote} />
       </main>
       <Footer />
-      <Floating />
       <QuoteModal open={quote.open} seed={quote.seed} onClose={closeQuote} />
     </>
   );

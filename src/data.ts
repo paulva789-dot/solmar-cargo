@@ -3,17 +3,7 @@
  * All user-visible text lives in src/i18n/*.ts.
  */
 
-export type IconName =
-  | "ship"
-  | "plane"
-  | "truck"
-  | "doc"
-  | "warehouse"
-  | "chain"
-  | "shield"
-  | "pin"
-  | "user"
-  | "globe";
+import type { RegionId } from "./lib/lanes";
 
 export const CONTACT = {
   phone: "+1 (555) 010-0177",
@@ -21,17 +11,10 @@ export const CONTACT = {
   email: "hello@solmarcargo.example",
 };
 
-/** `id` keys into t.services.items. */
-export const SERVICES: { id: string; icon: IconName }[] = [
-  { id: "ocean", icon: "ship" },
-  { id: "air", icon: "plane" },
-  { id: "road", icon: "truck" },
-  { id: "customs", icon: "doc" },
-  { id: "warehouse", icon: "warehouse" },
-  { id: "scm", icon: "chain" },
-];
+/** Keys into t.services.items, in the order they are shown. */
+export const SERVICES = ["ocean", "air", "road", "customs", "warehouse", "scm"];
 
-/** Order matches t.statLabels. */
+/** Sample figures for the demo. Order matches t.statLabels. */
 export const STATS = [
   { value: 12000, suffix: "+" },
   { value: 85, suffix: "+" },
@@ -40,20 +23,15 @@ export const STATS = [
   { value: 3000, suffix: "+" },
 ];
 
-/** Order matches t.about.why. */
-export const WHY_ICONS: IconName[] = ["shield", "pin", "user", "globe"];
-
-/** `id` matches REGION_LIST in lib/estimate.ts and t.reach.regions. */
-export const REGIONS = [
-  { id: "na", x: 22, y: 36, size: 14 },
-  { id: "latam", x: 30, y: 68, size: 11 },
-  { id: "eu", x: 50, y: 29, size: 11 },
-  { id: "af", x: 52, y: 56, size: 10 },
-  { id: "me", x: 61, y: 42, size: 9 },
-  { id: "apac", x: 78, y: 46, size: 13 },
+/** `id` matches REGION_LIST in lib/estimate.ts and t.reach.regions; `tz` is the time zone of its main gateway. */
+export const REGIONS: { id: RegionId; tz: string }[] = [
+  { id: "na", tz: "America/New_York" },
+  { id: "latam", tz: "America/Bogota" },
+  { id: "eu", tz: "Europe/Amsterdam" },
+  { id: "af", tz: "Africa/Lagos" },
+  { id: "me", tz: "Asia/Dubai" },
+  { id: "apac", tz: "Asia/Shanghai" },
 ];
-
-export const PARTNERS = ["HarborLine", "SkyReach", "TradeWind", "PortBridge", "BlueCrate", "RouteOne"];
 
 export const INCOTERMS: { code: string; sea: boolean }[] = [
   { code: "EXW", sea: false },

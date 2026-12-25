@@ -1,325 +1,51 @@
-/* Live maps (components/LiveMap.tsx). Colours come from the SolMar theme tokens. */
-.lm {
-  --lm-route: #4f8f99;
-  --lm-done: var(--coral);
-  --lm-place: var(--lagoon);
-  --lm-ring: #ffffff;
-  --lm-chip: var(--white);
-  position: relative;
-  width: 100%;
-  height: 340px;
-  border-radius: 10px;
-  overflow: hidden;
-  background: var(--sand-2);
-  isolation: isolate;
-}
-.lm--dark,
-[data-theme="dark"] .lm {
-  --lm-route: #6fb6c0;
-  --lm-done: var(--gold);
-  --lm-place: #e6f2f3;
-  --lm-ring: #08343d;
-  --lm-chip: #0c2a31;
-  background: #0a2a31;
-}
-.lm__canvas {
-  position: absolute;
-  inset: 0;
-  background: inherit;
-}
-.lm--loading {
-  background: linear-gradient(100deg, var(--sand-2) 30%, var(--line) 50%, var(--sand-2) 70%) 0 0 / 300% 100%;
-  animation: lm-shimmer 1.6s linear infinite;
-}
-.lm__overlay {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  z-index: 500;
-  pointer-events: none;
-}
+/* The live sea (components/LiveMap.tsx). Colours come from styles.css. */
+.lm { position: relative; height: clamp(440px, 60vh, 600px); overflow: hidden; background: var(--map-sea); isolation: isolate; }
+.lm__canvas { position: absolute; inset: 0; }
+.lm .leaflet-container { background: var(--map-sea); font-family: var(--body); }
+.lm__overlay { position: absolute; inset: 0; z-index: 500; pointer-events: none; width: min(1200px, 100% - 40px); margin-inline: auto; padding-block: 24px; display: flex; align-items: flex-start; }
+.lm__overlay > * { pointer-events: auto; }
 
-/* Routes */
-.lm-leg {
-  fill: none;
-  stroke: var(--lm-route);
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-dasharray: 7 7;
-  opacity: 0.85;
-}
-.lm-leg--road {
-  stroke-dasharray: 1 6;
-  stroke-width: 3;
-}
-.lm-leg.is-hot {
-  opacity: 1;
-  stroke-width: 3;
-}
-.lm-done {
-  fill: none;
-  stroke: var(--lm-done);
-  stroke-width: 3.5;
-  stroke-linecap: round;
-}
+.follow { display: grid; gap: 6px; justify-items: start; width: 330px; padding: 22px; border-radius: 22px; background: var(--page); color: var(--ink); }
+.follow__ref { color: var(--ink-soft); }
+.follow__lane { font: 700 1.55rem/1.1 var(--display); }
+.follow .btn { margin-top: 10px; }
+.legend { display: inline-flex; align-items: center; gap: 10px; min-height: 42px; padding: 0 16px 0 10px; border-radius: 21px; background: var(--page); font-weight: 600; font-size: .98rem; }
+.legend i { flex: none; width: 24px; height: 24px; border-radius: 50%; background: linear-gradient(90deg, var(--gold) 50%, #06282f 50%); }
 
-/* Places */
-.lm-place {
-  fill: var(--lm-place);
-  fill-opacity: 0.85;
-  stroke: var(--lm-ring);
-  stroke-width: 1.5;
-}
-.lm-place--origin {
-  fill: var(--lm-ring);
-  fill-opacity: 1;
-  stroke: var(--lm-place);
-  stroke-width: 3;
-}
-.lm-place--destination {
-  fill: var(--lm-done);
-  fill-opacity: 1;
-  stroke: var(--lm-place);
-  stroke-width: 2.5;
-}
+.lm-land { stroke: none; fill: var(--map-land); fill-opacity: 1; }
+.lm-leg { fill: none; stroke: #fdf1dc; stroke-width: 1.5; opacity: .5; }
+.lm-leg--air { stroke-dasharray: 6 7; }
+.lm-leg--road { stroke-dasharray: 2 5; }
+.lm-leg.is-hot { stroke: #ffcb73; stroke-width: 3; opacity: 1; }
+.lm-done { fill: none; stroke: #ff8c70; stroke-width: 2.5; }
+.lm-done.is-hot { stroke-width: 4.5; }
+.lm-place { fill: #06282f; fill-opacity: 1; stroke: #fdf1dc; stroke-width: 2.5; }
+.lm-place--origin, .lm-place--destination { fill: #fdf1dc; stroke: #06282f; }
 
-/* Vehicles */
-.lm-vehicle-wrap {
-  background: none;
-  border: 0;
-}
-.lm-vehicle {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: var(--lagoon-dd);
-  color: var(--gold);
-  border: 2px solid var(--gold);
-}
-.lm-vehicle::after {
-  content: "";
-  position: absolute;
-  inset: -2px;
-  border-radius: 50%;
-  border: 2px solid var(--gold);
-  animation: lm-ping 2.2s ease-out infinite;
-}
-.lm-vehicle:not(.is-hot) {
-  width: 26px;
-  height: 26px;
-  margin: 2px;
-}
+/* The long selector is needed: Leaflet's own CSS arrives later and sets display: block. */
+.lm .leaflet-container :is(.lm-vehicle-wrap, .lm-sun-wrap) { display: grid; place-items: center; background: none; border: 0; }
+.lm-vehicle { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--coral); color: var(--on-coral); box-shadow: 0 0 0 2px #fdf1dc; }
+.lm-vehicle.is-hot { width: 42px; height: 42px; box-shadow: 0 0 0 3px #fdf1dc, 0 0 0 6px #06282f; }
+.lm-vehicle-wrap:focus-visible { outline: none; }
+.lm-vehicle-wrap:focus-visible .lm-vehicle { outline: 3px solid #ffcb73; outline-offset: 4px; }
+@media (hover: hover) { .lm-vehicle-wrap:hover .lm-vehicle { background: #ffcb73; } }
+.lm-sun { width: 26px; height: 26px; border-radius: 50%; background: #ffd45e; box-shadow: 0 0 0 8px rgb(255 212 94 / .35), 0 0 0 18px rgb(255 212 94 / .16); }
 
-/* Leaflet chrome, themed */
-.lm .leaflet-container {
-  font-family: var(--font);
-  background: transparent;
-}
-.lm .leaflet-bar {
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: none;
-}
-.lm .leaflet-bar a {
-  background: var(--lm-chip);
-  color: var(--ink);
-  border-bottom-color: var(--line);
-}
-.lm.lm--dark .leaflet-bar a {
-  color: #e6f2f3;
-}
-.lm .leaflet-control-attribution {
-  font-size: 0.66rem;
-  background: rgba(255, 255, 255, 0.78);
-}
-.lm.lm--dark .leaflet-control-attribution,
-[data-theme="dark"] .lm .leaflet-control-attribution {
-  background: rgba(5, 34, 41, 0.75);
-  color: #9fbdc2;
-}
-.lm.lm--dark .leaflet-control-attribution a,
-[data-theme="dark"] .lm .leaflet-control-attribution a {
-  color: #cfe8eb;
-}
-.lm .lm-fit {
-  font: 600 0.78rem var(--font);
-  padding: 6px 10px;
-  border-radius: 8px;
-  border: 1px solid var(--line);
-  background: var(--lm-chip);
-  color: var(--ink);
-  cursor: pointer;
-}
-.lm.lm--dark .lm-fit {
-  color: #e6f2f3;
-  border-color: rgba(255, 255, 255, 0.18);
-}
-.lm .lm-fit:hover {
-  border-color: var(--coral);
-}
-.lm .lm-fit:focus-visible,
-.lm .leaflet-bar a:focus-visible {
-  outline: 2px solid var(--coral);
-  outline-offset: 2px;
-}
-.lm .lm-tip {
-  font: 600 0.75rem var(--font);
-  padding: 3px 8px;
-  border-radius: 6px;
-  border: 1px solid var(--line);
-  background: var(--lm-chip);
-  color: var(--ink);
-  box-shadow: none;
-}
-.lm.lm--dark .lm-tip {
-  color: #e6f2f3;
-  border-color: rgba(255, 255, 255, 0.18);
-}
-.lm .lm-tip::before {
-  display: none;
-}
-.lm .lm-tip--pinned {
-  background: var(--lm-chip);
-}
-.lm .lm-popup .leaflet-popup-content-wrapper {
-  border-radius: 10px;
-  font-family: var(--font);
-}
-.lm .lm-popup .leaflet-popup-content {
-  margin: 10px 14px;
-  font-size: 0.85rem;
-  line-height: 1.4;
-}
+.lm .leaflet-container .leaflet-bar { border: 0; box-shadow: none; border-radius: 14px; overflow: hidden; }
+.lm .leaflet-container .leaflet-bar a { width: 46px; height: 46px; line-height: 46px; border: 0; border-radius: 0; background: var(--page); color: var(--ink); font-size: 1.5rem; }
+.lm .leaflet-container .leaflet-bar a.leaflet-disabled { color: var(--ink-soft); opacity: .8; }
+.lm .leaflet-container .leaflet-control-attribution { padding: 2px 8px; background: rgb(6 40 47 / .8); color: #dfe9e8; font-size: .76rem; }
+.lm .leaflet-container .leaflet-control-attribution a { color: #fff; }
+.lm .leaflet-container .lm-tip { padding: 4px 10px; border: 0; border-radius: 9px; box-shadow: none; background: #06282f; color: #fdf1dc; font: 600 .9rem var(--body); }
+.lm .leaflet-container .lm-tip::before { display: none; }
+/* Ships sail over the city names, not under them. */
+.lm .leaflet-tooltip-pane { z-index: 590; }
 
-/* Live chip and dot */
-.lm-live {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: var(--lm-chip);
-  color: var(--ink);
-  border: 1px solid var(--line);
-  font: 600 0.72rem var(--font);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-.lm--dark .lm-live {
-  color: #e6f2f3;
-  border-color: rgba(255, 255, 255, 0.18);
-}
-.lm-live i,
-.lm-dot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #2fbf71;
-  animation: lm-glow 2s ease-out infinite;
-}
-
-@keyframes lm-ping {
-  from { transform: scale(1); opacity: 0.7; }
-  to { transform: scale(1.9); opacity: 0; }
-}
-@keyframes lm-glow {
-  0% { box-shadow: 0 0 0 0 rgba(47, 191, 113, 0.55); }
-  100% { box-shadow: 0 0 0 8px rgba(47, 191, 113, 0); }
-}
-@keyframes lm-shimmer {
-  to { background-position: -300% 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .lm-vehicle::after,
-  .lm-live i,
-  .lm-dot,
-  .lm--loading {
-    animation: none;
-  }
-}
-.lm .lm-fit {
-  margin-top: 6px;
-}
-
-/* SolMar placements */
-.lm--tracker {
-  height: 230px;
-  margin-top: 16px;
-}
-.lm--reach {
-  height: clamp(320px, 44vw, 440px);
-}
-.reach__note {
-  margin: 12px 2px 0;
-  font-size: 0.85rem;
-  color: #cfe8eb;
-  opacity: 0.85;
-}
-.tracker__lane {
-  margin: 0 0 12px;
-  font-size: 0.9rem;
-  color: var(--ink-2);
-}
-.tracker__lane b {
-  color: var(--ink);
-}
-.tracker__live {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: -4px 0 14px;
-  font-size: 0.85rem;
-  color: var(--ink-2);
-}
-@media (max-width: 640px) {
-  .lm--reach {
-    height: 300px;
-  }
-}
-
-/* Leaflet 1.9 blends tiles with plus-lighter, which turns sub-pixel tile overlaps at fractional
-   zoom into white seams. Blend normally, and paint the canvas in the basemap's water colour so any
-   gap reads as sea. */
-.lm .leaflet-container img.leaflet-tile {
-  mix-blend-mode: normal;
-}
-.lm .leaflet-container {
-  background: #d0cfd4;
-}
-.lm.lm--dark .leaflet-container,
-[data-theme="dark"] .lm .leaflet-container {
-  background: #232227;
-}
-
-/* Hero facts: keep the three figures on one row on phones instead of wrapping one onto its own line. */
-@media (max-width: 560px) {
-  .hero__facts {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-  }
-  .hero__facts dt {
-    font-size: 1.45rem;
-  }
-  .hero__facts dd {
-    font-size: 0.78rem;
-  }
-}
-
-/* Phones: bring the WhatsApp button in after the first screen so it never covers the hero's Track button. */
-@media (max-width: 860px) {
-  .fab__wa {
-    transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
-  }
-  .fab:not(.fab--past) .fab__wa {
-    visibility: hidden;
-    opacity: 0;
-    transform: translateY(10px);
-    pointer-events: none;
-  }
+@media (max-width: 900px) {
+  .lm { height: 440px; }
+  .lm__overlay { padding-block: 14px; }
+  .legend { max-width: calc(100% - 64px); padding-block: 6px; line-height: 1.25; }
+  .follow { width: auto; max-width: calc(100% - 60px); padding: 14px 16px; gap: 2px; font-size: .98rem; }
+  .follow__lane { font-size: 1.2rem; }
+  .follow .btn { min-height: 44px; margin-top: 6px; }
 }

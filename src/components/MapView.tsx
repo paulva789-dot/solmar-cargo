@@ -1,85 +1,81 @@
-import { lazy, Suspense, useMemo } from "react";
+import { lazy, Suspense, useMemo, type ReactNode } from "react";
 import { useI18n } from "../i18n";
-import { PORTS } from "../lib/geo";
-import { GATEWAYS, HUB, demoShipment, networkLanes, type DemoShipment, type RegionId } from "../lib/lanes";
-import type { MapLane, MapPlace, Tone } from "./LiveMap";
+import { PORTS, type LatLon } from "../lib/geo";
+import { GATEWAYS, HUB, REGION_GATEWAY, demoShipment, networkLanes, type DemoShipment, type RegionId } from "../lib/lanes";
+import type { Frame, MapLane, MapPlace } from "./LiveMap";
 
 // Leaflet is only downloaded when a map is actually rendered.
 const LiveMap = lazy(() => import("./LiveMap"));
 
-const Loading = ({ className }: { className: string }) => <div className={`lm lm--loading ${className}`} aria-hidden="true" />;
+/** In-transit demo shipments shown moving on the map. */
+const NETWORK_REFS = ["SM-480166", "SM-480207", "SM-480225", "SM-480148", "SM-480131"];
 
-/** In-transit demo shipments shown moving on the reach map. */
-const NETWORK_REFS = ["SM-480203", "SM-480207", "SM-480225", "SM-480229", "SM-480100"];
+const toLane = (s: DemoShipment, hot: boolean): MapLane => ({
+  id: s.ref,
+  route: s.route,
+  vehicle: s.mode === "air" ? "plane" : "ship",
+  departAt: s.departAt,
+  arriveAt: s.arriveAt,
+  label: `${s.ref}: ${s.origin.city} → ${s.destination.city}`,
+  hot,
+});
 
-const gatewayPlaces = (pin: Set<string>): MapPlace[] =>
-  GATEWAYS.map((g) => ({
-    id: g.id,
-    lat: PORTS[g.id].at[0],
-    lon: PORTS[g.id].at[1],
-    label: g.city,
-    kind: g.id === HUB.id ? "origin" : "hub",
-    pinned: pin.has(g.id),
-  }));
-
-/** Live map of one tracked shipment. */
-export function ShipmentMap({ shipment }: { shipment: DemoShipment }) {
-  const { t } = useI18n();
-  const { lanes, places } = useMemo(() => {
-    const s = shipment;
-    const lanes: MapLane[] = [
-      { id: s.ref, route: s.route, vehicle: s.mode === "air" ? "plane" : "ship", departAt: s.departAt, arriveAt: s.arriveAt, label: s.ref, hot: true },
-    ];
-    const path = s.route.path;
-    const places: MapPlace[] = [
-      { id: "from", lat: path[0][0], lon: path[0][1], label: s.origin.city, kind: "origin", pinned: true },
-      { id: "to", lat: path[path.length - 1][0], lon: path[path.length - 1][1], label: s.destination.city, kind: "destination", pinned: true },
-    ];
-    return { lanes, places };
-  }, [shipment]);
-
-  return (
-    <Suspense fallback={<Loading className="lm--tracker" />}>
-      <LiveMap label={t.tracker.mapAria(shipment.origin.city, shipment.destination.city)} lanes={lanes} places={places} fitLabel={t.map.fit} className="lm--tracker">
-        {shipment.stage === 3 && (
-          <span className="lm-live">
-            <i aria-hidden="true" /> {t.map.live}
-          </span>
-        )}
-      </LiveMap>
-    </Suspense>
-  );
-}
-
-/** Reach map: lanes from the Miami hub, highlighted by region, with demo shipments moving live. */
-export function NetworkMap({ active, tone = "dark" }: { active: string | null; tone?: Tone }) {
-  const { t } = useI18n();
+/** One tracked shipment, one highlighted region, or the whole network. */
+export function SeaMap({
+  shipment,
+  region,
+  onPick,
+  children,
+}: {
+  shipment: DemoShipment | null;
+  region: RegionId | null;
+  onPick: (ref: string) => void;
+  children?: ReactNode;
+}) {
+  const { t, lang } = useI18n();
   const base = useMemo(() => networkLanes(), []);
   const moving = useMemo(() => NETWORK_REFS.map((r) => demoShipment(r)), []);
 
-  const { lanes, places } = useMemo(() => {
-    const hot = (r: RegionId) => active === r;
-    const lanes: MapLane[] = [
-      ...base.map((l) => ({ id: l.id, route: l.route, hot: hot(l.region) })),
-      ...moving.map((s) => ({
-        id: s.ref,
-        route: s.route,
-        vehicle: s.mode === "air" ? ("plane" as const) : ("ship" as const),
-        departAt: s.departAt,
-        arriveAt: s.arriveAt,
-        label: `${s.ref} · ${s.origin.city} → ${s.destination.city}`,
+  const { lanes, places, frame } = useMemo((): { lanes: MapLane[]; places: MapPlace[]; frame: Frame | null } => {
+    if (shipment) {
+      const path = shipment.route.path;
+      const from = path[0];
+      const to = path[path.length - 1];
+      return {
+        lanes: [toLane(shipment, true)],
+        places: [
+          { id: "from", lat: from[0], lon: from[1], label: shipment.origin.city, kind: "origin", pinned: true, below: from[0] < to[0] },
+          { id: "to", lat: to[0], lon: to[1], label: shipment.destination.city, kind: "destination", pinned: true, below: to[0] <= from[0] },
+        ],
+        frame: { key: shipment.ref, points: path },
+      };
+    }
+    const lanesInRegion = base.filter((l) => l.region === region);
+    // The main gateway of each region is named; the rest of a region's ports are named when it is chosen.
+    const main = new Set<string>(Object.values(REGION_GATEWAY));
+    return {
+      lanes: [
+        ...base.map((l) => ({ id: l.id, route: l.route, hot: l.region === region })),
+        ...moving.map((s) => toLane(s, false)),
+      ],
+      places: GATEWAYS.map((g) => ({
+        id: g.id,
+        lat: PORTS[g.id].at[0],
+        lon: PORTS[g.id].at[1],
+        label: g.city,
+        kind: g.id === HUB.id ? "origin" : "hub",
+        pinned: region ? g.region === region || g.id === HUB.id : main.has(g.id),
+        below: PORTS[g.id].at[0] < PORTS[HUB.id].at[0],
       })),
-    ];
-    const pin = new Set(GATEWAYS.filter((g) => g.id === HUB.id || (active && g.region === active)).map((g) => g.id));
-    return { lanes, places: gatewayPlaces(pin) };
-  }, [active, base, moving]);
+      frame: region ? { key: region, points: lanesInRegion.flatMap((l): LatLon[] => l.route.path) } : null,
+    };
+  }, [shipment, region, base, moving]);
 
+  const label = shipment ? t.tracker.mapAria(shipment.origin.city, shipment.destination.city) : t.reach.mapAria;
   return (
-    <Suspense fallback={<Loading className="lm--dark lm--reach" />}>
-      <LiveMap label={t.reach.mapAria} lanes={lanes} places={places} tone={tone} fit="places" fitLabel={t.map.fit} className="lm--dark lm--reach">
-        <span className="lm-live">
-          <i aria-hidden="true" /> {t.map.live}
-        </span>
+    <Suspense fallback={<div className="lm" aria-hidden="true" />}>
+      <LiveMap key={lang} label={label} lanes={lanes} places={places} frame={frame} sunLabel={t.map.sun} onPick={onPick}>
+        {children}
       </LiveMap>
     </Suspense>
   );

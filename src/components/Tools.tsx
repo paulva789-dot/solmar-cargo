@@ -3,7 +3,7 @@ import { CONTAINERS } from "../data";
 import { useI18n } from "../i18n";
 import { REGION_LIST, canRoad, estimate, isError, usd, volumetricKg, type Mode } from "../lib/estimate";
 import type { OpenQuote } from "../types";
-import { Reveal } from "./Sections";
+import { SectionHead } from "./Sections";
 
 type Tab = "estimate" | "volume" | "containers";
 const TAB_IDS: Tab[] = ["estimate", "volume", "containers"];
@@ -13,16 +13,23 @@ export function Tools({ onQuote }: { onQuote: OpenQuote }) {
   const [tab, setTab] = useState<Tab>("estimate");
 
   return (
-    <section id="tools" className="section section--tint">
+    <section id="tools" className="section section--sand">
       <div className="container">
-        <Reveal className="section-head">
-          <span className="eyebrow">{t.tools.eyebrow}</span>
-          <h2>{t.tools.title}</h2>
-          <p>{t.tools.lead}</p>
-        </Reveal>
+        <SectionHead title={t.tools.title} lead={t.tools.lead} />
 
         <div className="tools">
-          <div className="tabs" role="tablist" aria-label={t.tools.aria}>
+          <div
+            className="tabs"
+            role="tablist"
+            aria-label={t.tools.aria}
+            onKeyDown={(e) => {
+              const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+              if (!step) return;
+              const next = TAB_IDS[(TAB_IDS.indexOf(tab) + step + TAB_IDS.length) % TAB_IDS.length];
+              setTab(next);
+              document.getElementById(`tab-${next}`)?.focus();
+            }}
+          >
             {TAB_IDS.map((id) => (
               <button
                 key={id}
@@ -30,7 +37,7 @@ export function Tools({ onQuote }: { onQuote: OpenQuote }) {
                 id={`tab-${id}`}
                 aria-selected={tab === id}
                 aria-controls={`panel-${id}`}
-                className={tab === id ? "is-active" : ""}
+                tabIndex={tab === id ? 0 : -1}
                 onClick={() => setTab(id)}
               >
                 {t.tools.tabs[id]}
@@ -130,7 +137,7 @@ function Estimator({ onQuote }: { onQuote: OpenQuote }) {
               </div>
             </dl>
             <button
-              className="btn btn--primary btn--block"
+              className="btn"
               onClick={() =>
                 onQuote({
                   service: mode,

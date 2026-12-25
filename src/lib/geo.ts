@@ -318,7 +318,7 @@ export function pointAlong(path: LatLon[], f: number): { at: LatLon; heading: nu
       const k = seg ? Math.min(1, (t - run) / seg) : 0;
       const [a, b] = [path[i - 1], path[i]];
       const at: LatLon = [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
-      const heading = (deg(Math.atan2(b[1] - a[1], b[0] - a[0])) + 360) % 360;
+      const heading = (deg(Math.atan2((b[1] - a[1]) * Math.cos((((a[0] + b[0]) / 2) * Math.PI) / 180), b[0] - a[0])) + 360) % 360;
       return { at, heading };
     }
     run += seg;

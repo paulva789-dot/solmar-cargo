@@ -25,20 +25,15 @@ export interface Dict {
   menuOpen: string;
   menuClose: string;
   primaryNav: string;
-  announcements: string;
   brandAria: string;
   nav: { home: string; services: string; tools: string; about: string; contact: string; track: string; quote: string };
-  ticker: string[];
   hours: string;
 
   hero: {
-    pill: string;
     titleA: string;
     titleEm: string;
     lead: string;
     cta: string;
-    services: string;
-    facts: { v: string; l: string }[];
   };
 
   tracker: {
@@ -54,6 +49,9 @@ export interface Dict {
     copied: string;
     copyPrompt: string;
     demo: string;
+    showAll: string;
+    /** Describes the sun-arc progress drawing. */
+    arc: string;
     stages: string[];
     modes: { ocean: string; air: string };
     leg: (mode: "ocean" | "air", from: string, to: string) => string;
@@ -61,13 +59,12 @@ export interface Dict {
     mapAria: (from: string, to: string) => string;
   };
 
-  map: { fit: string; live: string };
+  map: { sun: string; legend: string; hint: string; day: string; night: string; regionsAria: string };
 
   statsAria: string;
   statLabels: string[];
 
   services: {
-    eyebrow: string;
     title: string;
     lead: string;
     cta: string;
@@ -75,7 +72,6 @@ export interface Dict {
   };
 
   tools: {
-    eyebrow: string;
     title: string;
     lead: string;
     aria: string;
@@ -118,14 +114,13 @@ export interface Dict {
     };
   };
 
-  about: { eyebrow: string; title: string; lead: string; badge: string; why: Titled[] };
-  process: { eyebrow: string; title: string; steps: Titled[] };
-  industries: { eyebrow: string; title: string; items: { name: string; note: string }[] };
+  about: { title: string; lead: string; sample: string; why: Titled[] };
+  process: { title: string; steps: Titled[] };
+  industries: { title: string; items: { name: string; note: string }[] };
 
-  reach: { eyebrow: string; title: string; mapAria: string; note: string; regions: Record<string, string> };
+  reach: { mapAria: string; regions: Record<string, string> };
 
   incoterms: {
-    eyebrow: string;
     title: string;
     lead: string;
     filterAria: string;
@@ -137,15 +132,12 @@ export interface Dict {
   };
 
   testimonials: {
-    eyebrow: string;
     title: string;
-    choose: string;
-    partners: string;
+    sample: string;
     items: { quote: string; place: string }[];
-    pick: (name: string) => string;
   };
 
-  faq: { eyebrow: string; title: string; items: { q: string; a: string }[] };
+  faq: { title: string; items: { q: string; a: string }[] };
 
   contact: {
     ctaTitle: string;
@@ -163,16 +155,8 @@ export interface Dict {
     blurb: string;
     quickLinks: string;
     services: string;
-    news: string;
-    emailPlaceholder: string;
-    emailLabel: string;
-    subscribe: string;
-    subscribed: string;
-    badEmail: string;
     rights: (year: number) => string;
     demo: string;
-    privacy: string;
-    terms: string;
     about: string;
     contact: string;
     track: string;
@@ -188,15 +172,15 @@ export interface Dict {
     service: string;
     details: string;
     submit: string;
+    note: string;
+    subject: (service: string) => string;
     close: string;
     doneTitle: string;
     done: (first: string, email: string) => string;
-    ok: string;
+    again: string;
     errName: string;
     errEmail: string;
     errFrom: string;
     errTo: string;
   };
-
-  floating: { top: string; whatsapp: string };
 }

@@ -13,29 +13,15 @@ export const en: Dict = {
   menuOpen: "Open menu",
   menuClose: "Close menu",
   primaryNav: "Primary",
-  announcements: "Announcements",
   brandAria: "SolMar Cargo home",
   nav: { home: "Home", services: "Services", tools: "Tools", about: "About Us", contact: "Contact", track: "Track Shipment", quote: "Get a Quote" },
-  ticker: [
-    "Real-time tracking in 50+ countries",
-    "Your trusted freight partner",
-    "Air · Sea · Road freight",
-    "Express delivery available",
-  ],
   hours: "Mon–Fri, 8:00am–6:00pm",
 
   hero: {
-    pill: "Trusted logistics partner · HQ Florida",
     titleA: "Sun, sea and ",
     titleEm: "steady delivery.",
-    lead: "Freight, shipping and supply chain solutions across North America, Europe, Asia and beyond — serving 85+ countries from our headquarters in Florida.",
+    lead: "Freight by sea, air and road from our hub in Florida. Follow a shipment on the live map below, under the real sun.",
     cta: "Get a Free Quote",
-    services: "Our Services",
-    facts: [
-      { v: "98.7%", l: "On-time delivery" },
-      { v: "24/7", l: "Live GPS tracking" },
-      { v: "200+", l: "Global agents" },
-    ],
   },
 
   tracker: {
@@ -50,7 +36,9 @@ export const en: Dict = {
     share: "Copy share link",
     copied: "Link copied ✓",
     copyPrompt: "Copy this link",
-    demo: "Demo data — connect a tracking API for live status.",
+    demo: "Demo shipment. Connect a tracking API for real ones.",
+    showAll: "Show all shipments",
+    arc: "The shipment as one day of sun: it rises when we receive the cargo and sets when it reaches you.",
     stages: [
       "Cargo received",
       "Export customs cleared",
@@ -63,13 +51,19 @@ export const en: Dict = {
     mapAria: (from, to) => `Live map of the route from ${from} to ${to}`,
   },
 
-  map: { fit: "Fit route", live: "Live position" },
+  map: {
+    sun: "The sun is overhead here right now",
+    legend: "Real day and night, right now",
+    hint: "Demo shipments move along real sea lanes. Choose one to follow it, or a region to see its routes.",
+    day: "daytime",
+    night: "night-time",
+    regionsAria: "Regions and their local time",
+  },
 
   statsAria: "Key figures",
   statLabels: ["Shipments delivered", "Countries served", "Client satisfaction", "Years of experience", "Business clients"],
 
   services: {
-    eyebrow: "What we offer",
     title: "Freight services",
     lead: "From a single pallet to a full container program, pick one service or let us run the whole thing.",
     cta: "Quote this service",
@@ -84,7 +78,6 @@ export const en: Dict = {
   },
 
   tools: {
-    eyebrow: "Freight tools",
     title: "Estimate and plan your shipment",
     lead: "Quick, transparent calculators so you walk into the quote conversation already informed.",
     aria: "Freight tools",
@@ -132,20 +125,18 @@ export const en: Dict = {
   },
 
   about: {
-    eyebrow: "Why choose us",
     title: "Dedicated account management on a global network",
     lead: "Headquartered in Florida, open Mon–Fri, 8:00am–6:00pm. We pair a global agent network with a dedicated account manager so nothing gets lost between continents.",
-    badge: "years moving freight",
+    sample: "Sample figures, written for this demo.",
     why: [
       { title: "Cargo Insurance & Safety", text: "Every shipment is insured against loss, damage and theft, and moved by trained handlers." },
       { title: "Real-Time GPS Tracking", text: "A 24/7 online portal with milestone alerts from dispatch right through to delivery." },
-      { title: "Dedicated Account Manager", text: "One logistics expert you can reach by phone, email or WhatsApp." },
+      { title: "Dedicated Account Manager", text: "One logistics expert you can reach by phone or email." },
       { title: "Global Partner Network", text: "More than 200 vetted agents covering the lanes that matter to you." },
     ],
   },
 
   process: {
-    eyebrow: "How it works",
     title: "How shipping with us works",
     steps: [
       { title: "Get a Quote", text: "Send shipment details online or call our Florida office." },
@@ -156,7 +147,6 @@ export const en: Dict = {
   },
 
   industries: {
-    eyebrow: "Industries",
     title: "Industries we serve",
     items: [
       { name: "Medical & Life Sciences", note: "Time-critical, temperature-aware handling and full chain-of-custody." },
@@ -169,15 +159,11 @@ export const en: Dict = {
   },
 
   reach: {
-    eyebrow: "Global reach",
-    title: "85+ countries. 200+ agents. One point of contact.",
     mapAria: "Map of our service regions",
-    note: "Trade lanes from our Miami hub, with demo shipments moving live. Highlight a region to see its routes.",
     regions: { na: "USA & Canada", latam: "Latin America", eu: "Europe", af: "Africa", me: "Middle East", apac: "Asia Pacific" },
   },
 
   incoterms: {
-    eyebrow: "Trade terms",
     title: "Incoterms® 2020 reference",
     lead: "Know exactly where cost and risk move from seller to buyer before you sign a contract.",
     filterAria: "Filter by transport mode",
@@ -201,11 +187,8 @@ export const en: Dict = {
   },
 
   testimonials: {
-    eyebrow: "Client stories",
     title: "What our clients say",
-    choose: "Choose testimonial",
-    partners: "Partners",
-    pick: (n) => `Testimonial from ${n}`,
+    sample: "Sample reviews, written for this demo.",
     items: [
       { quote: "Real-time tracking and a team that actually picks up the phone. Cross-border shipping finally feels predictable.", place: "Florida" },
       { quote: "We move time-sensitive medical equipment with them. In four years they've never made us explain why it matters.", place: "Chicago" },
@@ -214,7 +197,6 @@ export const en: Dict = {
   },
 
   faq: {
-    eyebrow: "FAQ",
     title: "Frequently asked questions",
     items: [
       { q: "How is air freight priced?", a: "Air freight is charged on the greater of actual weight and volumetric weight. Bulky, light cargo is billed on volume — use the volumetric calculator above to check before you book." },
@@ -242,16 +224,8 @@ export const en: Dict = {
     blurb: "Freight forwarding, warehousing and supply chain partner.",
     quickLinks: "Quick links",
     services: "Services",
-    news: "Logistics news",
-    emailPlaceholder: "you@company.com",
-    emailLabel: "Email address",
-    subscribe: "Subscribe",
-    subscribed: "Subscribed — thank you!",
-    badEmail: "Enter a valid email.",
-    rights: (y) => `© ${y} SolMar Cargo. Registered in the State of Florida, USA.`,
-    demo: "Demo site — company details, testimonials and rates are sample content.",
-    privacy: "Privacy Policy",
-    terms: "Terms of Use",
+    rights: (y) => `© ${y} SolMar Cargo`,
+    demo: "Demo site: SolMar Cargo is a fictional company. Its details, figures, reviews, rates and shipments are sample content.",
     about: "About Us",
     contact: "Contact Us",
     track: "Track Shipment",
@@ -266,16 +240,16 @@ export const en: Dict = {
     destination: "Destination",
     service: "Service",
     details: "Cargo details (optional)",
-    submit: "Request quote",
+    submit: "Write the email",
+    note: "Opens your email app with the request filled in. Nothing is sent until you press send there.",
+    subject: (service) => `Quote request: ${service}`,
     close: "Close",
-    doneTitle: "Request received",
-    done: (first, email) => `Thanks ${first} — a logistics specialist will reply to ${email} within one business day.`,
-    ok: "Done",
+    doneTitle: "Your email app should now be open",
+    done: (first, email) => `${first}, your request is written out and ready. Press send there and we will reply to ${email}.`,
+    again: "Nothing opened? Try again",
     errName: "Please enter your name.",
     errEmail: "Enter a valid email.",
     errFrom: "Where is it shipping from?",
     errTo: "Where is it going?",
   },
-
-  floating: { top: "Back to top", whatsapp: "Chat with us on WhatsApp" },
 };

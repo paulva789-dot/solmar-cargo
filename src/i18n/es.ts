@@ -13,34 +13,20 @@ export const es: Dict = {
   menuOpen: "Abrir menú",
   menuClose: "Cerrar menú",
   primaryNav: "Principal",
-  announcements: "Anuncios",
   brandAria: "Inicio de SolMar Cargo",
   nav: { home: "Inicio", services: "Servicios", tools: "Herramientas", about: "Nosotros", contact: "Contacto", track: "Rastrear envío", quote: "Cotizar" },
-  ticker: [
-    "Rastreo en tiempo real en más de 50 países",
-    "Su socio de confianza en carga",
-    "Carga aérea · marítima · terrestre",
-    "Entrega exprés disponible",
-  ],
   hours: "Lun–Vie, 8:00–18:00",
 
   hero: {
-    pill: "Socio logístico de confianza · Sede en Florida",
     titleA: "Sol, mar y ",
     titleEm: "entregas constantes.",
-    lead: "Soluciones de transporte, envíos y cadena de suministro en Norteamérica, Europa, Asia y más allá — con presencia en más de 85 países desde nuestra sede en Florida.",
+    lead: "Carga por mar, aire y carretera desde nuestro centro en Florida. Siga un envío en el mapa en vivo, bajo el sol real.",
     cta: "Solicitar cotización gratis",
-    services: "Nuestros servicios",
-    facts: [
-      { v: "98,7%", l: "Entregas a tiempo" },
-      { v: "24/7", l: "Rastreo GPS en vivo" },
-      { v: "200+", l: "Agentes globales" },
-    ],
   },
 
   tracker: {
     title: "Rastrear un envío",
-    placeholder: "Ingrese el número de referencia",
+    placeholder: "N.º de referencia",
     button: "Rastrear",
     errorFormat: "Ingrese de 6 a 20 letras, números o guiones.",
     recent: "Recientes:",
@@ -50,7 +36,9 @@ export const es: Dict = {
     share: "Copiar enlace",
     copied: "Enlace copiado ✓",
     copyPrompt: "Copie este enlace",
-    demo: "Datos de demostración — conecte una API de rastreo para el estado real.",
+    demo: "Envío de demostración. Conecte una API de rastreo para ver envíos reales.",
+    showAll: "Ver todos los envíos",
+    arc: "El envío como un día de sol: sale cuando recibimos la carga y se pone cuando llega a usted.",
     stages: [
       "Carga recibida",
       "Despacho de exportación listo",
@@ -63,13 +51,19 @@ export const es: Dict = {
     mapAria: (from, to) => `Mapa en vivo de la ruta de ${from} a ${to}`,
   },
 
-  map: { fit: "Ajustar ruta", live: "Posición en vivo" },
+  map: {
+    sun: "El sol está justo encima de este punto ahora mismo",
+    legend: "Día y noche reales, ahora mismo",
+    hint: "Los envíos de demostración siguen rutas marítimas reales. Elija uno para seguirlo, o una región para ver sus rutas.",
+    day: "de día",
+    night: "de noche",
+    regionsAria: "Regiones y su hora local",
+  },
 
   statsAria: "Cifras clave",
   statLabels: ["Envíos entregados", "Países atendidos", "Satisfacción de clientes", "Años de experiencia", "Clientes empresariales"],
 
   services: {
-    eyebrow: "Qué ofrecemos",
     title: "Servicios de carga",
     lead: "Desde un solo palé hasta un programa completo de contenedores: elija un servicio o deje que nos encarguemos de todo.",
     cta: "Cotizar este servicio",
@@ -84,7 +78,6 @@ export const es: Dict = {
   },
 
   tools: {
-    eyebrow: "Herramientas de carga",
     title: "Estime y planifique su envío",
     lead: "Calculadoras rápidas y transparentes para que llegue a la cotización ya bien informado.",
     aria: "Herramientas de carga",
@@ -132,20 +125,18 @@ export const es: Dict = {
   },
 
   about: {
-    eyebrow: "Por qué elegirnos",
     title: "Gestión de cuenta dedicada sobre una red global",
     lead: "Con sede en Florida y atención de lunes a viernes, de 8:00 a 18:00. Combinamos una red global de agentes con un gestor de cuenta dedicado para que nada se pierda entre continentes.",
-    badge: "años moviendo carga",
+    sample: "Cifras de ejemplo, escritas para esta demostración.",
     why: [
       { title: "Seguro y seguridad de la carga", text: "Cada envío está asegurado contra pérdida, daño y robo, y lo manejan operarios capacitados." },
       { title: "Rastreo GPS en tiempo real", text: "Un portal en línea 24/7 con alertas de hitos desde el despacho hasta la entrega." },
-      { title: "Gestor de cuenta dedicado", text: "Un experto en logística al que puede contactar por teléfono, correo o WhatsApp." },
+      { title: "Gestor de cuenta dedicado", text: "Un experto en logística al que puede contactar por teléfono o correo." },
       { title: "Red global de socios", text: "Más de 200 agentes verificados cubriendo las rutas que le importan." },
     ],
   },
 
   process: {
-    eyebrow: "Cómo funciona",
     title: "Cómo funciona un envío con nosotros",
     steps: [
       { title: "Solicite una cotización", text: "Envíe los datos del envío en línea o llame a nuestra oficina de Florida." },
@@ -156,7 +147,6 @@ export const es: Dict = {
   },
 
   industries: {
-    eyebrow: "Sectores",
     title: "Sectores que atendemos",
     items: [
       { name: "Médico y ciencias de la vida", note: "Manejo urgente, con control de temperatura y cadena de custodia completa." },
@@ -169,15 +159,11 @@ export const es: Dict = {
   },
 
   reach: {
-    eyebrow: "Alcance global",
-    title: "Más de 85 países. Más de 200 agentes. Un solo contacto.",
     mapAria: "Mapa de nuestras regiones de servicio",
-    note: "Rutas comerciales desde nuestro hub de Miami, con envíos de demostración en movimiento. Resalta una región para ver sus rutas.",
     regions: { na: "EE. UU. y Canadá", latam: "Latinoamérica", eu: "Europa", af: "África", me: "Medio Oriente", apac: "Asia-Pacífico" },
   },
 
   incoterms: {
-    eyebrow: "Términos comerciales",
     title: "Referencia de Incoterms® 2020",
     lead: "Sepa exactamente dónde pasan el costo y el riesgo del vendedor al comprador antes de firmar un contrato.",
     filterAria: "Filtrar por modo de transporte",
@@ -201,11 +187,8 @@ export const es: Dict = {
   },
 
   testimonials: {
-    eyebrow: "Historias de clientes",
     title: "Lo que dicen nuestros clientes",
-    choose: "Elegir testimonio",
-    partners: "Socios",
-    pick: (n) => `Testimonio de ${n}`,
+    sample: "Testimonios de ejemplo, escritos para esta demostración.",
     items: [
       { quote: "Rastreo en tiempo real y un equipo que realmente contesta el teléfono. Por fin los envíos transfronterizos son predecibles.", place: "Florida" },
       { quote: "Con ellos movemos equipo médico urgente. En cuatro años nunca nos han hecho explicar por qué es importante.", place: "Chicago" },
@@ -214,7 +197,6 @@ export const es: Dict = {
   },
 
   faq: {
-    eyebrow: "Preguntas frecuentes",
     title: "Preguntas frecuentes",
     items: [
       { q: "¿Cómo se calcula el precio de la carga aérea?", a: "Se cobra por el mayor entre el peso real y el peso volumétrico. La carga voluminosa y ligera se factura por volumen: use la calculadora volumétrica de arriba antes de reservar." },
@@ -242,16 +224,8 @@ export const es: Dict = {
     blurb: "Socio de transporte de carga, almacenaje y cadena de suministro.",
     quickLinks: "Enlaces rápidos",
     services: "Servicios",
-    news: "Noticias de logística",
-    emailPlaceholder: "usted@empresa.com",
-    emailLabel: "Correo electrónico",
-    subscribe: "Suscribirse",
-    subscribed: "¡Suscrito, gracias!",
-    badEmail: "Ingrese un correo válido.",
-    rights: (y) => `© ${y} SolMar Cargo. Registrada en el Estado de Florida, EE. UU.`,
-    demo: "Sitio de demostración — los datos de la empresa, testimonios y tarifas son contenido de ejemplo.",
-    privacy: "Política de privacidad",
-    terms: "Términos de uso",
+    rights: (y) => `© ${y} SolMar Cargo`,
+    demo: "Sitio de demostración: SolMar Cargo es una empresa ficticia. Sus datos, cifras, testimonios, tarifas y envíos son contenido de ejemplo.",
     about: "Nosotros",
     contact: "Contacto",
     track: "Rastrear envío",
@@ -266,16 +240,16 @@ export const es: Dict = {
     destination: "Destino",
     service: "Servicio",
     details: "Detalles de la carga (opcional)",
-    submit: "Solicitar cotización",
+    submit: "Escribir el correo",
+    note: "Abre su aplicación de correo con la solicitud ya escrita. No se envía nada hasta que pulse enviar allí.",
+    subject: (service) => `Solicitud de cotización: ${service}`,
     close: "Cerrar",
-    doneTitle: "Solicitud recibida",
-    done: (first, email) => `Gracias, ${first}: un especialista en logística responderá a ${email} en un día hábil.`,
-    ok: "Listo",
+    doneTitle: "Su aplicación de correo debería estar abierta",
+    done: (first, email) => `${first}, su solicitud está escrita y lista. Pulse enviar allí y responderemos a ${email}.`,
+    again: "¿No se abrió nada? Intentar de nuevo",
     errName: "Ingrese su nombre.",
     errEmail: "Ingrese un correo válido.",
     errFrom: "¿Desde dónde se envía?",
     errTo: "¿A dónde va?",
   },
-
-  floating: { top: "Volver arriba", whatsapp: "Escríbanos por WhatsApp" },
 };

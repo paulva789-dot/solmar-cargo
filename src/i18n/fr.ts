@@ -13,34 +13,20 @@ export const fr: Dict = {
   menuOpen: "Ouvrir le menu",
   menuClose: "Fermer le menu",
   primaryNav: "Principale",
-  announcements: "Annonces",
   brandAria: "Accueil SolMar Cargo",
   nav: { home: "Accueil", services: "Services", tools: "Outils", about: "À propos", contact: "Contact", track: "Suivre un envoi", quote: "Devis" },
-  ticker: [
-    "Suivi en temps réel dans plus de 50 pays",
-    "Votre partenaire de confiance en fret",
-    "Fret aérien · maritime · routier",
-    "Livraison express disponible",
-  ],
   hours: "Lun–Ven, 8h00–18h00",
 
   hero: {
-    pill: "Partenaire logistique de confiance · Siège en Floride",
     titleA: "Soleil, mer et ",
     titleEm: "livraisons fiables.",
-    lead: "Solutions de fret, d'expédition et de chaîne logistique en Amérique du Nord, en Europe, en Asie et au-delà — plus de 85 pays desservis depuis notre siège en Floride.",
+    lead: "Du fret par mer, air et route depuis notre hub de Floride. Suivez un envoi sur la carte en direct, sous le vrai soleil.",
     cta: "Demander un devis gratuit",
-    services: "Nos services",
-    facts: [
-      { v: "98,7 %", l: "Livraisons à l'heure" },
-      { v: "24/7", l: "Suivi GPS en direct" },
-      { v: "200+", l: "Agents dans le monde" },
-    ],
   },
 
   tracker: {
     title: "Suivre un envoi",
-    placeholder: "Saisissez le numéro de référence",
+    placeholder: "N° de référence",
     button: "Suivre",
     errorFormat: "Saisissez 6 à 20 lettres, chiffres ou tirets.",
     recent: "Récents :",
@@ -50,7 +36,9 @@ export const fr: Dict = {
     share: "Copier le lien",
     copied: "Lien copié ✓",
     copyPrompt: "Copiez ce lien",
-    demo: "Données de démonstration — connectez une API de suivi pour le statut réel.",
+    demo: "Envoi de démonstration. Connectez une API de suivi pour voir de vrais envois.",
+    showAll: "Voir tous les envois",
+    arc: "L'envoi comme une journée de soleil : il se lève quand nous recevons la marchandise et se couche quand elle vous parvient.",
     stages: [
       "Marchandise reçue",
       "Dédouanement export effectué",
@@ -63,13 +51,19 @@ export const fr: Dict = {
     mapAria: (from, to) => `Carte en direct de l’itinéraire de ${from} à ${to}`,
   },
 
-  map: { fit: "Recentrer", live: "Position en direct" },
+  map: {
+    sun: "Le soleil est au zénith ici en ce moment",
+    legend: "Le jour et la nuit réels, en ce moment",
+    hint: "Les envois de démonstration suivent de vraies routes maritimes. Choisissez-en un pour le suivre, ou une région pour voir ses routes.",
+    day: "de jour",
+    night: "de nuit",
+    regionsAria: "Régions et leur heure locale",
+  },
 
   statsAria: "Chiffres clés",
   statLabels: ["Envois livrés", "Pays desservis", "Satisfaction client", "Années d'expérience", "Entreprises clientes"],
 
   services: {
-    eyebrow: "Ce que nous offrons",
     title: "Services de fret",
     lead: "D'une seule palette à un programme complet de conteneurs, choisissez un service ou laissez-nous tout gérer.",
     cta: "Devis pour ce service",
@@ -84,7 +78,6 @@ export const fr: Dict = {
   },
 
   tools: {
-    eyebrow: "Outils fret",
     title: "Estimez et planifiez votre envoi",
     lead: "Des calculateurs rapides et transparents pour aborder le devis déjà bien informé.",
     aria: "Outils fret",
@@ -132,20 +125,18 @@ export const fr: Dict = {
   },
 
   about: {
-    eyebrow: "Pourquoi nous choisir",
     title: "Un gestionnaire de compte dédié, un réseau mondial",
     lead: "Siège en Floride, ouvert du lundi au vendredi de 8h00 à 18h00. Nous associons un réseau mondial d'agents à un gestionnaire de compte dédié pour que rien ne se perde entre les continents.",
-    badge: "ans de fret",
+    sample: "Chiffres d'exemple, écrits pour cette démonstration.",
     why: [
       { title: "Assurance et sécurité du fret", text: "Chaque envoi est assuré contre la perte, les dommages et le vol, et manipulé par du personnel formé." },
       { title: "Suivi GPS en temps réel", text: "Un portail en ligne 24/7 avec alertes à chaque étape, du départ à la livraison." },
-      { title: "Gestionnaire de compte dédié", text: "Un expert logistique joignable par téléphone, e-mail ou WhatsApp." },
+      { title: "Gestionnaire de compte dédié", text: "Un expert logistique joignable par téléphone ou e-mail." },
       { title: "Réseau mondial de partenaires", text: "Plus de 200 agents sélectionnés couvrant les routes qui comptent pour vous." },
     ],
   },
 
   process: {
-    eyebrow: "Comment ça marche",
     title: "Le déroulement d'un envoi",
     steps: [
       { title: "Demandez un devis", text: "Envoyez les détails de l'envoi en ligne ou appelez notre bureau de Floride." },
@@ -156,7 +147,6 @@ export const fr: Dict = {
   },
 
   industries: {
-    eyebrow: "Secteurs",
     title: "Secteurs desservis",
     items: [
       { name: "Médical et sciences de la vie", note: "Manutention urgente, sous température dirigée, avec chaîne de traçabilité complète." },
@@ -169,15 +159,11 @@ export const fr: Dict = {
   },
 
   reach: {
-    eyebrow: "Portée mondiale",
-    title: "Plus de 85 pays. Plus de 200 agents. Un seul interlocuteur.",
     mapAria: "Carte de nos régions desservies",
-    note: "Routes commerciales depuis notre hub de Miami, avec des envois de démonstration en mouvement. Survolez une région pour voir ses routes.",
     regions: { na: "États-Unis et Canada", latam: "Amérique latine", eu: "Europe", af: "Afrique", me: "Moyen-Orient", apac: "Asie-Pacifique" },
   },
 
   incoterms: {
-    eyebrow: "Termes commerciaux",
     title: "Référentiel Incoterms® 2020",
     lead: "Sachez exactement où coûts et risques passent du vendeur à l'acheteur avant de signer un contrat.",
     filterAria: "Filtrer par mode de transport",
@@ -201,11 +187,8 @@ export const fr: Dict = {
   },
 
   testimonials: {
-    eyebrow: "Témoignages",
     title: "Ce que disent nos clients",
-    choose: "Choisir un témoignage",
-    partners: "Partenaires",
-    pick: (n) => `Témoignage de ${n}`,
+    sample: "Témoignages d'exemple, écrits pour cette démonstration.",
     items: [
       { quote: "Un suivi en temps réel et une équipe qui décroche vraiment le téléphone. Les envois transfrontaliers deviennent enfin prévisibles.", place: "Floride" },
       { quote: "Nous leur confions du matériel médical urgent. En quatre ans, ils ne nous ont jamais fait expliquer pourquoi c'est important.", place: "Chicago" },
@@ -214,7 +197,6 @@ export const fr: Dict = {
   },
 
   faq: {
-    eyebrow: "FAQ",
     title: "Questions fréquentes",
     items: [
       { q: "Comment est calculé le prix du fret aérien ?", a: "Le fret aérien est facturé sur le plus élevé du poids réel et du poids volumétrique. Les marchandises volumineuses et légères sont facturées au volume — utilisez le calculateur volumétrique ci-dessus avant de réserver." },
@@ -242,16 +224,8 @@ export const fr: Dict = {
     blurb: "Partenaire de transport de fret, d'entreposage et de chaîne logistique.",
     quickLinks: "Liens rapides",
     services: "Services",
-    news: "Actualités logistiques",
-    emailPlaceholder: "vous@entreprise.com",
-    emailLabel: "Adresse e-mail",
-    subscribe: "S'abonner",
-    subscribed: "Abonnement confirmé, merci !",
-    badEmail: "Saisissez une adresse e-mail valide.",
-    rights: (y) => `© ${y} SolMar Cargo. Société enregistrée dans l'État de Floride, États-Unis.`,
-    demo: "Site de démonstration — les informations de l'entreprise, témoignages et tarifs sont des exemples.",
-    privacy: "Politique de confidentialité",
-    terms: "Conditions d'utilisation",
+    rights: (y) => `© ${y} SolMar Cargo`,
+    demo: "Site de démonstration : SolMar Cargo est une entreprise fictive. Ses informations, chiffres, témoignages, tarifs et envois sont des exemples.",
     about: "À propos",
     contact: "Nous contacter",
     track: "Suivre un envoi",
@@ -266,16 +240,16 @@ export const fr: Dict = {
     destination: "Destination",
     service: "Service",
     details: "Détails de la marchandise (facultatif)",
-    submit: "Demander un devis",
+    submit: "Rédiger l'e-mail",
+    note: "Ouvre votre messagerie avec la demande déjà rédigée. Rien n'est envoyé tant que vous n'appuyez pas sur envoyer.",
+    subject: (service) => `Demande de devis : ${service}`,
     close: "Fermer",
-    doneTitle: "Demande reçue",
-    done: (first, email) => `Merci ${first} — un spécialiste logistique répondra à ${email} sous un jour ouvré.`,
-    ok: "Terminé",
+    doneTitle: "Votre messagerie devrait être ouverte",
+    done: (first, email) => `${first}, votre demande est rédigée et prête. Appuyez sur envoyer et nous répondrons à ${email}.`,
+    again: "Rien ne s'est ouvert ? Réessayer",
     errName: "Veuillez saisir votre nom.",
     errEmail: "Saisissez une adresse e-mail valide.",
     errFrom: "D'où part l'envoi ?",
     errTo: "Où va-t-il ?",
   },
-
-  floating: { top: "Haut de page", whatsapp: "Discutez avec nous sur WhatsApp" },
 };

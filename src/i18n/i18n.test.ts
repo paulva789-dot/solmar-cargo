@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { INCOTERMS, REGIONS, SERVICES, CONTAINERS, STATS, WHY_ICONS } from "../data";
+import { INCOTERMS, REGIONS, SERVICES, CONTAINERS, STATS } from "../data";
 import { REGION_LIST } from "../lib/estimate";
 import { DICTS } from "./index";
 
@@ -27,15 +27,16 @@ describe.each(langs)("dictionary: %s", (_code, dict) => {
   });
 
   it("covers every data-driven id", () => {
-    SERVICES.forEach((s) => expect(dict.services.items[s.id], s.id).toBeDefined());
+    SERVICES.forEach((id) => expect(dict.services.items[id], id).toBeDefined());
     INCOTERMS.forEach((i) => expect(dict.incoterms.items[i.code], i.code).toBeDefined());
     CONTAINERS.forEach((c) => expect(dict.tools.cont.names[c.id], c.id).toBeDefined());
     REGION_LIST.forEach((r) => expect(dict.reach.regions[r.id], r.id).toBeDefined());
     REGIONS.forEach((r) => expect(dict.reach.regions[r.id], r.id).toBeDefined());
     expect(dict.statLabels).toHaveLength(STATS.length);
-    expect(dict.about.why).toHaveLength(WHY_ICONS.length);
+    expect(dict.about.why).toHaveLength(4);
     expect(dict.tracker.stages).toHaveLength(4);
     expect(dict.testimonials.items).toHaveLength(3);
+    expect(dict.process.steps).toHaveLength(4);
   });
 
   it("formats interpolated strings", () => {
