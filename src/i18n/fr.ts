@@ -52,6 +52,7 @@ export const fr: Dict = {
   },
 
   map: {
+    failed: "La carte n’a pas pu se charger. Le suivi fonctionne toujours ; rechargez la page pour réessayer.",
     sun: "Le soleil est au zénith ici en ce moment",
     legend: "Le jour et la nuit réels, en ce moment",
     hint: "Les envois de démonstration suivent de vraies routes maritimes. Choisissez-en un pour le suivre, ou une région pour voir ses routes.",

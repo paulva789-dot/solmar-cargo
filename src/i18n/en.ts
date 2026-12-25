@@ -52,6 +52,7 @@ export const en: Dict = {
   },
 
   map: {
+    failed: "The map could not load. Tracking still works; reload the page to try the map again.",
     sun: "The sun is overhead here right now",
     legend: "Real day and night, right now",
     hint: "Demo shipments move along real sea lanes. Choose one to follow it, or a region to see its routes.",

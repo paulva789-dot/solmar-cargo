@@ -52,6 +52,7 @@ export const es: Dict = {
   },
 
   map: {
+    failed: "No se pudo cargar el mapa. El rastreo sigue funcionando; recargue la página para intentarlo de nuevo.",
     sun: "El sol está justo encima de este punto ahora mismo",
     legend: "Día y noche reales, ahora mismo",
     hint: "Los envíos de demostración siguen rutas marítimas reales. Elija uno para seguirlo, o una región para ver sus rutas.",

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useMemo, type ReactNode } from "react";
+import { Component, lazy, Suspense, useMemo, type ReactNode } from "react";
 import { useI18n } from "../i18n";
 import { PORTS, type LatLon } from "../lib/geo";
 import { GATEWAYS, HUB, REGION_GATEWAY, demoShipment, networkLanes, type DemoShipment, type RegionId } from "../lib/lanes";
@@ -6,6 +6,17 @@ import type { Frame, MapLane, MapPlace } from "./LiveMap";
 
 // Leaflet is only downloaded when a map is actually rendered.
 const LiveMap = lazy(() => import("./LiveMap"));
+
+/** If the map cannot be downloaded or drawn, the rest of the page must keep working. */
+class Safe extends Component<{ instead: ReactNode; children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    return this.state.failed ? this.props.instead : this.props.children;
+  }
+}
 
 /** In-transit demo shipments shown moving on the map. */
 const NETWORK_REFS = ["SM-480166", "SM-480207", "SM-480225", "SM-480148", "SM-480131"];
@@ -73,10 +84,21 @@ export function SeaMap({
 
   const label = shipment ? t.tracker.mapAria(shipment.origin.city, shipment.destination.city) : t.reach.mapAria;
   return (
-    <Suspense fallback={<div className="lm" aria-hidden="true" />}>
-      <LiveMap key={lang} label={label} lanes={lanes} places={places} frame={frame} sunLabel={t.map.sun} onPick={onPick}>
-        {children}
-      </LiveMap>
-    </Suspense>
+    <Safe
+      instead={
+        <div className="lm">
+          <p className="lm__off" role="status">
+            {t.map.failed}
+          </p>
+          <div className="lm__overlay">{children}</div>
+        </div>
+      }
+    >
+      <Suspense fallback={<div className="lm" aria-hidden="true" />}>
+        <LiveMap key={lang} label={label} lanes={lanes} places={places} frame={frame} sunLabel={t.map.sun} onPick={onPick}>
+          {children}
+        </LiveMap>
+      </Suspense>
+    </Safe>
   );
 }

@@ -59,7 +59,7 @@ export interface Dict {
     mapAria: (from: string, to: string) => string;
   };
 
-  map: { sun: string; legend: string; hint: string; day: string; night: string; regionsAria: string };
+  map: { failed: string; sun: string; legend: string; hint: string; day: string; night: string; regionsAria: string };
 
   statsAria: string;
   statLabels: string[];
